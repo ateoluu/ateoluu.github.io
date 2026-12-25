@@ -1,0 +1,27 @@
+@font-face{font-family:Baslik;src:url(font/baslik.woff) format("woff");font-weight:200 800;font-display:swap}
+@font-face{font-family:Govde;src:url(font/govde.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--zemin:#1c1d1f;--krem:#f6efe4;--turuncu:#db7027;--soluk:#b9b2a7;--cizgi:#3a3a3b;--kenar:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--zemin);color:var(--krem);font:400 1.0625rem/1.6 Govde,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--turuncu)}
+a:focus-visible{outline:2px solid var(--turuncu);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:Baslik,Govde,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+.ust{display:flex;justify-content:flex-end;padding:20px var(--kenar)}
+.ust a,.alt a{padding:10px 0}
+.giris{padding:8px var(--kenar) clamp(48px,9vw,104px);display:grid;justify-items:center;text-align:center;gap:28px}
+.giris img{width:min(360px,72vw)}
+.giris h1{font-size:clamp(1.75rem,5vw,2.75rem)}
+.oyun{position:relative;background:#0d1112}
+.kapak{width:100%;height:clamp(240px,46vw,600px);object-fit:cover;object-position:22% 40%}
+.bilgi{max-width:1160px;margin:0 auto;padding:clamp(32px,5vw,64px) var(--kenar) clamp(48px,7vw,88px);display:grid;gap:clamp(32px,5vw,64px)}
+.bilgi h2{font-size:clamp(2.25rem,6vw,3.75rem)}
+.bilgi p{max-width:58ch;margin:16px 0 0}
+.durum{color:var(--turuncu);font-weight:600}
+.ekranlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);margin:0;padding:0;list-style:none}
+.ekranlar img{width:100%;border-radius:10px}
+.alt{padding:32px var(--kenar) 48px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--soluk);border-top:1px solid var(--cizgi)}
+.alt span{padding:10px 0;margin-right:auto}
+@media(min-width:900px){.bilgi{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+@media(max-width:600px){.ekranlar{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--kenar));padding:0 var(--kenar) 8px}.ekranlar li{scroll-snap-align:center}}
